@@ -167,7 +167,7 @@ h1 { font-size: clamp(3.5rem, 5.8vw, 5rem); letter-spacing: -.06em; line-height:
 .directions p + p { margin-top: 0; }
 .directions a + p { margin-top: 16px; }
 .directions a { color: var(--blue); font-size: .92rem; }
-.papers { display: flex; flex-wrap: wrap; gap: 3px 16px; }
+.profile h2 { align-items: baseline; }
 .profile { display: grid; grid-template-columns: 1.75fr 1fr; gap: 7%; padding-top: 46px; }
 .profile p { margin-bottom: 1.1em; }
 .tags { flex-wrap: wrap; gap: 9px; }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fangzhou Ai (艾方洲)</title>
-  <meta name="description" content="Fangzhou Ai works on massively parallel GPU computing, GPU kernels and LLM inference at AMD. He is a vLLM committer for AMD GPU / ROCm.">
+  <meta name="description" content="Fangzhou Ai works on LLM inference infrastructure and performance at AMD. He is a vLLM committer for AMD GPUs and ROCm.">
   <meta property="og:title" content="Fangzhou Ai (艾方洲)">
   <meta property="og:description" content="GPU computing for 3D imaging, spin waves, periodic Green’s functions and LLM inference at AMD.">
   <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
       if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=14">
+  <link rel="stylesheet" href="assets/style.css?v=15">
   <noscript><style>.panel[hidden] { display: block !important; margin-bottom: 56px; } .tabs, #theme-toggle { display: none; }</style></noscript>
 </head>
 <body>
@@ -43,7 +43,7 @@
           <p class="location"><svg aria-hidden="true" class="icon pin"><use href="assets/icons.svg?v=7#pin"/></svg>Santa Clara, California</p>
           <h1>Fangzhou Ai <span class="alt-name" lang="zh-CN">艾方洲</span></h1>
           <p class="tagline">Massively parallel GPU computing</p>
-          <p class="role">GPU kernels &amp; LLM inference at <strong>AMD</strong> <span>·</span> <strong>vLLM</strong> committer</p>
+          <p class="role">LLM inference infrastructure at <strong>AMD</strong> <span>·</span> <strong>vLLM</strong> committer</p>
           <ul class="links">
             <li><a href="https://github.com/Fangzhou-Ai" rel="me noopener" target="_blank"><svg aria-hidden="true" class="icon github"><use href="assets/icons.svg?v=7#github"/></svg>GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/fangzhou-ai/" rel="me noopener" target="_blank"><svg aria-hidden="true" class="icon linkedin"><use href="assets/icons.svg?v=7#linkedin"/></svg>LinkedIn</a></li>
@@ -67,36 +67,33 @@
         <div class="directions">
           <article>
             <h3><b aria-hidden="true">01</b>Fast 3D CXDI reconstruction</h3>
-            <p>I developed the carousel phase retrieval algorithm (CPRA) with my collaborators to reconstruct 3D structures from coherent X-ray diffraction data.</p>
-            <p>We split the reconstruction into 2D projections, one per measurement angle. Each projection draws on its neighbors as the reconstruction improves. Running these calculations in parallel on GPUs made real-time 3D reconstruction possible during the experiment.</p>
+            <p>My collaborators and I developed the carousel phase retrieval algorithm (CPRA) for 3D coherent X-ray diffraction imaging. We reconstruct a 2D projection for each measurement angle, using neighboring projections to guide each iteration. GPU acceleration makes it possible to reconstruct the 3D sample while an experiment is underway.</p>
             <a href="https://doi.org/10.1103/PhysRevLett.134.236202" target="_blank" rel="noopener">Phys. Rev. Lett. 2025 ↗</a>
           </article>
           <article>
             <h3><b aria-hidden="true">02</b>Spin-wave synchronization and dispersion</h3>
-            <p>I designed a honeycomb pattern of high and low magnetic damping to couple neighboring spin-torque nano-oscillators (STNOs). In GPU micromagnetic simulations, spin waves synchronized the entire large 2D array. By tuning damping locally, I could switch selected STNO connections off and on to synchronize a single ring or several concentric rings.</p>
+            <p>I designed a honeycomb pattern of high and low magnetic damping to confine spin-wave coupling to neighboring spin-torque nano-oscillators (STNOs). Micromagnetic simulations showed global synchronization across a large 2D array. Adjusting local damping let me switch selected couplings on or off to synchronize a single ring or concentric rings.</p>
             <a href="https://doi.org/10.1063/5.0280648" target="_blank" rel="noopener">Applied Physics Letters 2025 ↗</a>
-            <p>I also extended the theory of spin-wave dispersion from the special cases of 0° and 90° to arbitrary propagation angles. The predicted curves closely matched both micromagnetic simulations and experimental measurements.</p>
+            <p>I calculated how spin-wave dispersion varies with the angle between the wavevector and the in-plane magnetization across the full 0° to 90° range. The predictions agreed closely with micromagnetic simulations and experimental measurements.</p>
             <a href="https://doi.org/10.1038/s41563-024-02085-7" target="_blank" rel="noopener">Nature Materials 2025 ↗</a>
           </article>
           <article>
             <h3><b aria-hidden="true">03</b>Periodic Green’s functions</h3>
-            <p>I used FFT-based periodic interpolation (FFT-PIM) on GPUs to compute the potential of an infinite array of sources within one unit cell.</p>
-            <p>In JMMM, I used periodic finite elements to solve the Landau–Lifshitz–Gilbert (LLG) equation in time. In IEEE Transactions on Magnetics, I solved the linearized periodic LLG eigenproblem in wavevector space to obtain mode frequencies and profiles.</p>
-            <div class="papers">
-              <a href="https://doi.org/10.1016/j.cpc.2024.109291" target="_blank" rel="noopener">Comput. Phys. Commun. 2024 ↗</a>
-              <a href="https://doi.org/10.1016/j.jmmm.2025.172776" target="_blank" rel="noopener">JMMM 2025 ↗</a>
-              <a href="https://doi.org/10.1109/TMAG.2025.3535711" target="_blank" rel="noopener">IEEE Trans. Magn. 2025 ↗</a>
-            </div>
+            <p>Vitaliy Lomakin and I developed the FFT-based periodic interpolation method (FFT-PIM) to compute the scalar potential in one unit cell of an infinite periodic array. We evaluated the near-zone and far-zone contributions concurrently on a GPU.</p>
+            <a href="https://doi.org/10.1016/j.cpc.2024.109291" target="_blank" rel="noopener">Comput. Phys. Commun. 2024 ↗</a>
+            <p>I used periodic Green’s functions in a finite element solver to compute magnetostatic fields and track magnetization over time with the Landau–Lifshitz–Gilbert (LLG) equation.</p>
+            <a href="https://doi.org/10.1016/j.jmmm.2025.172776" target="_blank" rel="noopener">JMMM 2025 ↗</a>
+            <p>I solved the eigenvalue problem for the linearized periodic LLG equation at a series of wavevectors to obtain spin-wave dispersion curves and mode profiles.</p>
+            <a href="https://doi.org/10.1109/TMAG.2025.3535711" target="_blank" rel="noopener">IEEE Trans. Magn. 2025 ↗</a>
           </article>
         </div>
       </section>
 
       <div class="profile">
         <div>
-          <h2><b aria-hidden="true">04</b>LLM inference at AMD</h2>
-          <p>Today I work on the time it takes a language model to generate each token on AMD Instinct MI355X GPUs. One way I cut that time is to fuse several operations into a single GPU kernel, reducing how often intermediate results travel to and from memory.</p>
-          <p>Most of my work goes into <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">vLLM</a>'s ROCm backend: decode-path attention kernels, fused MoE and router kernels, low-precision GEMMs (MXFP4, MXFP8, FP8, NVFP4), and "mono" decode layers that fuse a layer's kernels together. The models I have targeted include DeepSeek V4 / V4.1, MiniMax-M3 / M3.1 and Kimi K3. In December 2026 I became a vLLM committer for AMD GPU / ROCm integration and performance.</p>
-          <p>Alongside vLLM, I contribute kernels and tuning to <a href="https://github.com/ROCm/aiter" target="_blank" rel="noopener">ROCm/AITER</a>, AMD's AI Tensor Engine for ROCm, and to <a href="https://github.com/Inferact/amd-kernels" target="_blank" rel="noopener">Inferact/amd-kernels</a>, a FlyDSL kernel library that gives vLLM day-0 support for new models on AMD GPUs. I also write ROCm serving recipes and AMD benchmark configurations.</p>
+          <h2><b aria-hidden="true">04</b>LLM inference infrastructure and performance</h2>
+          <p>At AMD, I work on the infrastructure that serves large language models. I focus on reducing the time it takes to generate each token and improving throughput.</p>
+          <p>As a <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">vLLM</a> committer, I work on performance and integration for AMD GPUs in the ROCm backend.</p>
         </div>
         <div>
           <h2><svg aria-hidden="true" class="icon chip"><use href="assets/icons.svg?v=7#chip"/></svg>Skills</h2>
@@ -160,22 +157,22 @@
         </div>
         <div class="card">
           <h3><a href="https://github.com/Inferact/amd-kernels" target="_blank" rel="noopener">Inferact/amd-kernels</a></h3>
-          <p>A collection of AMD kernels for vLLM: FlyDSL kernels for AMD Instinct MI355X / MI350X that give new models day-0 support while the upstream AITER changes merge.</p>
+          <p>FlyDSL kernels that bring new models to vLLM on AMD GPUs while upstream support is in development.</p>
           <div class="card-meta"><a href="https://github.com/Inferact/amd-kernels/pulls?q=is%3Apr+author%3AFangzhou-Ai" target="_blank" rel="noopener">My pull requests ↗</a></div>
         </div>
         <div class="card">
           <h3><a href="https://github.com/ROCm/aiter" target="_blank" rel="noopener">ROCm/aiter</a></h3>
-          <p>AI Tensor Engine for ROCm. FlyDSL kernels and tuning for MI355X, including the fused heterogeneous MXFP4/FP8 shared-expert MoE.</p>
+          <p>AI Tensor Engine for ROCm. FlyDSL kernel development and performance tuning, including the fused heterogeneous MXFP4/FP8 shared-expert MoE.</p>
           <div class="card-meta"><a href="https://github.com/ROCm/aiter/pulls?q=is%3Apr+author%3AFangzhou-Ai" target="_blank" rel="noopener">My pull requests ↗</a></div>
         </div>
         <div class="card">
           <h3><a href="https://github.com/vllm-project/recipes" target="_blank" rel="noopener">vllm-project/recipes</a></h3>
-          <p>ROCm / MI355X serving recipes and tuning guides for DeepSeek, MiniMax and Kimi models.</p>
+          <p>ROCm serving recipes and tuning guides for DeepSeek, MiniMax and Kimi models.</p>
           <div class="card-meta"><a href="https://github.com/vllm-project/recipes/pulls?q=is%3Apr+author%3AFangzhou-Ai" target="_blank" rel="noopener">My pull requests ↗</a></div>
         </div>
         <div class="card">
           <h3><a href="https://github.com/SemiAnalysisAI/InferenceX" target="_blank" rel="noopener">SemiAnalysisAI/InferenceX</a></h3>
-          <p>Configuration and tuning of the AMD MI355X vLLM benchmark runs.</p>
+          <p>Benchmark configuration and performance tuning for vLLM on AMD GPUs.</p>
           <div class="card-meta"><a href="https://github.com/SemiAnalysisAI/InferenceX/pulls?q=is%3Apr+author%3AFangzhou-Ai" target="_blank" rel="noopener">My pull requests ↗</a></div>
         </div>
         <div class="card">
@@ -197,7 +194,7 @@
         </li>
         <li>
           <div class="when">October 2026</div>
-          <h3>Mono decode layers for DeepSeek V4 and V4.1 on MI355X</h3>
+          <h3>Mono decode layers for DeepSeek V4 and V4.1</h3>
           <p><a href="https://github.com/vllm-project/vllm/pull/60397" target="_blank" rel="noopener">#60397</a>, <a href="https://github.com/vllm-project/vllm/pull/61082" target="_blank" rel="noopener">#61082</a>, <a href="https://github.com/vllm-project/vllm/pull/62131" target="_blank" rel="noopener">#62131</a>, <a href="https://github.com/vllm-project/vllm/pull/61482" target="_blank" rel="noopener">#61482</a></p>
         </li>
         <li>
@@ -206,7 +203,7 @@
         </li>
         <li>
           <div class="when">September 2026</div>
-          <h3><a href="https://github.com/vllm-project/vllm/pull/58510" target="_blank" rel="noopener">MXFP8 GEMM on native 32x32 block scales for gfx950</a></h3>
+          <h3><a href="https://github.com/vllm-project/vllm/pull/58510" target="_blank" rel="noopener">MXFP8 GEMM with native 32×32 block scales</a></h3>
         </li>
         <li>
           <div class="when">September 2026</div>
@@ -214,7 +211,7 @@
         </li>
         <li>
           <div class="when">August 2026</div>
-          <h3><a href="https://github.com/vllm-project/vllm/pull/52212" target="_blank" rel="noopener">Optimize Triton sparse-MLA decode on gfx950</a></h3>
+          <h3><a href="https://github.com/vllm-project/vllm/pull/52212" target="_blank" rel="noopener">Optimize Triton sparse-MLA decode</a></h3>
         </li>
         <li>
           <div class="when">June 2026</div>
@@ -239,7 +236,7 @@
         <li>
           <div class="pub-title"><a href="https://doi.org/10.1063/5.0280648" target="_blank" rel="noopener">Spin wave assisted synchronization in 2D arrays of spin torque oscillators</a></div>
           <div><strong>F. Ai</strong>, J. Duan, V. Lomakin</div>
-          <div class="pub-venue">Applied Physics Letters 127 (16) (2025)</div>
+          <div class="pub-venue">Applied Physics Letters 127 (16), 162401 (2025)</div>
         </li>
         <li>
           <div class="pub-title"><a href="https://doi.org/10.1016/j.jmmm.2025.172776" target="_blank" rel="noopener">Periodic micromagnetic finite element method</a></div>

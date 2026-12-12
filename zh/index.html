@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>艾方洲 (Fangzhou Ai)</title>
-  <meta name="description" content="艾方洲在 AMD 从事大规模并行 GPU 计算、GPU 内核与大模型推理性能优化，是 vLLM 的 AMD GPU / ROCm 方向 committer。">
+  <meta name="description" content="艾方洲在 AMD 从事大模型推理基础设施与性能优化工作，是 vLLM 的 AMD GPU / ROCm 方向 committer。">
   <meta property="og:title" content="艾方洲 (Fangzhou Ai)">
   <meta property="og:description" content="大规模并行 GPU 计算贯穿了我的三维成像、自旋波和周期性格林函数研究，也贯穿了我现在在 AMD 的大模型推理优化工作。">
   <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
       if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../assets/style.css?v=14">
+  <link rel="stylesheet" href="../assets/style.css?v=15">
   <noscript><style>.panel[hidden] { display: block !important; margin-bottom: 56px; } .tabs, #theme-toggle { display: none; }</style></noscript>
 </head>
 <body>
@@ -43,7 +43,7 @@
           <p class="location"><svg aria-hidden="true" class="icon pin"><use href="../assets/icons.svg?v=7#pin"/></svg>美国加州圣克拉拉</p>
           <h1>艾方洲 <span class="alt-name" lang="en">Fangzhou Ai</span></h1>
           <p class="tagline">大规模并行 GPU 计算</p>
-          <p class="role"><strong>AMD</strong> GPU 内核与大模型推理优化 <span>·</span> <strong>vLLM</strong> committer</p>
+          <p class="role"><strong>AMD</strong> 大模型推理基础设施 <span>·</span> <strong>vLLM</strong> committer</p>
           <ul class="links">
             <li><a href="https://github.com/Fangzhou-Ai" rel="me noopener" target="_blank"><svg aria-hidden="true" class="icon github"><use href="../assets/icons.svg?v=7#github"/></svg>GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/fangzhou-ai/" rel="me noopener" target="_blank"><svg aria-hidden="true" class="icon linkedin"><use href="../assets/icons.svg?v=7#linkedin"/></svg>LinkedIn</a></li>
@@ -67,36 +67,33 @@
         <div class="directions">
           <article>
             <h3><b aria-hidden="true">01</b>3D CXDI 快速重建</h3>
-            <p>我和合作者提出了轮转相位恢复算法（CPRA），用相干 X 射线衍射数据重建样品的三维结构。</p>
-            <p>我们把三维重建拆成多个二维投影的相位恢复问题，每个投影对应一个测量角度。迭代时，相邻角度的投影互相提供约束。借助 GPU 并行计算，我们能在实验进行的同时实时重建样品的三维结构。</p>
+            <p>我和合作者提出了轮转相位恢复算法（CPRA），用于三维相干 X 射线衍射成像。我们分别重建每个测量角度的二维投影，并在迭代中利用相邻角度的投影互相约束。借助 GPU 加速，实验进行期间就能完成样品的三维重建。</p>
             <a href="https://doi.org/10.1103/PhysRevLett.134.236202" target="_blank" rel="noopener">Phys. Rev. Lett. 2025 ↗</a>
           </article>
           <article>
             <h3><b aria-hidden="true">02</b>自旋波同步与色散</h3>
-            <p>我提出了一种高、低磁阻尼区域交替分布的蜂窝构型，让自旋波主要在近邻之间传播。在 GPU 微磁模拟中，这一设计实现了大规模二维自旋转矩纳米振荡器（STNO）阵列的全局同步。局部调节阻尼参数可以断开或恢复部分 STNO 之间的耦合，让选定的振荡器组成同步的单环或同心环。</p>
+            <p>我提出了高、低磁阻尼区域交替分布的蜂窝构型，使自旋波主要耦合相邻的自旋转矩纳米振荡器（STNO）。微磁模拟显示，大规模二维阵列实现了全局同步。局部调节阻尼可以断开或恢复选定的耦合通道，让单环或同心环中的振荡器同步。</p>
             <a href="https://doi.org/10.1063/5.0280648" target="_blank" rel="noopener">Applied Physics Letters 2025 ↗</a>
-            <p>我还将自旋波的理论色散计算从 0° 和 90° 两个特殊情形推广到任意传播角度。理论曲线与微磁模拟和实验结果高度吻合。</p>
+            <p>我计算了自旋波色散关系如何随传播方向变化。波矢与面内磁化方向的夹角可以取 0° 到 90° 之间的任意值。理论预测与微磁模拟和实验测量结果高度吻合。</p>
             <a href="https://doi.org/10.1038/s41563-024-02085-7" target="_blank" rel="noopener">Nature Materials 2025 ↗</a>
           </article>
           <article>
             <h3><b aria-hidden="true">03</b>周期性格林函数</h3>
-            <p>我用基于快速傅里叶变换的周期插值法（FFT-PIM），在 GPU 上加速计算无限周期阵列在单个晶胞内产生的总势。</p>
-            <p>在 JMMM 的工作中，我用周期有限元法在时域求解 LLG 方程，模拟磁化随时间的演化。在 IEEE Transactions on Magnetics 的工作中，我将周期性 LLG 方程线性化，在波矢空间求解本征值问题，得到各个波矢对应的本征频率与模态。</p>
-            <div class="papers">
-              <a href="https://doi.org/10.1016/j.cpc.2024.109291" target="_blank" rel="noopener">Comput. Phys. Commun. 2024 ↗</a>
-              <a href="https://doi.org/10.1016/j.jmmm.2025.172776" target="_blank" rel="noopener">JMMM 2025 ↗</a>
-              <a href="https://doi.org/10.1109/TMAG.2025.3535711" target="_blank" rel="noopener">IEEE Trans. Magn. 2025 ↗</a>
-            </div>
+            <p>我和 Vitaliy Lomakin 提出了基于快速傅里叶变换的周期插值法（FFT-PIM），在 GPU 上并行计算近区和远区的贡献，求出无限周期阵列在单个晶胞内产生的标量势。</p>
+            <a href="https://doi.org/10.1016/j.cpc.2024.109291" target="_blank" rel="noopener">Comput. Phys. Commun. 2024 ↗</a>
+            <p>我在周期有限元求解器中利用周期性格林函数计算静磁场，并在时域求解 Landau–Lifshitz–Gilbert（LLG）方程，模拟磁化随时间的演化。</p>
+            <a href="https://doi.org/10.1016/j.jmmm.2025.172776" target="_blank" rel="noopener">JMMM 2025 ↗</a>
+            <p>我将周期性 LLG 方程线性化，对一系列波矢分别求解本征值问题，得到自旋波的色散曲线和对应的模态分布。</p>
+            <a href="https://doi.org/10.1109/TMAG.2025.3535711" target="_blank" rel="noopener">IEEE Trans. Magn. 2025 ↗</a>
           </article>
         </div>
       </section>
 
       <div class="profile">
         <div>
-          <h2><b aria-hidden="true">04</b>大模型推理优化</h2>
-          <p>如今在 AMD，我关注的是如何缩短大模型在 AMD Instinct MI355X 上生成每个 token 的时间。比如，把多步运算融合进一个 GPU 内核，就能减少中间结果在显存中的反复读写。</p>
-          <p>我的大部分工作都落在 <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">vLLM</a> 的 ROCm 后端：解码路径的注意力内核、融合 MoE 与路由内核、低精度 GEMM（MXFP4、MXFP8、FP8、NVFP4），以及把一层中的多个内核融合在一起的“mono”解码层。我优化过的模型包括 DeepSeek V4 / V4.1、MiniMax-M3 / M3.1 和 Kimi K3。2026 年 12 月，我成为 vLLM 的 committer，负责 AMD GPU / ROCm 的集成与性能。</p>
-          <p>除 vLLM 之外，我也向 <a href="https://github.com/ROCm/aiter" target="_blank" rel="noopener">ROCm/AITER</a>（AMD 面向 ROCm 的 AI 张量引擎）和 <a href="https://github.com/Inferact/amd-kernels" target="_blank" rel="noopener">Inferact/amd-kernels</a> 贡献内核与调优。后者是一个基于 FlyDSL 的内核库，让 vLLM 能在新模型发布当天就支持 AMD GPU。此外，我还编写 ROCm 部署配方和 AMD 基准测试配置。</p>
+          <h2><b aria-hidden="true">04</b>大模型推理基础设施与性能优化</h2>
+          <p>我在 AMD 从事大模型推理基础设施开发，重点是降低每个 token 的生成延迟，提高推理吞吐量。</p>
+          <p>作为 <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">vLLM</a> committer，我负责 ROCm 后端在 AMD GPU 上的集成与性能优化。</p>
         </div>
         <div>
           <h2><svg aria-hidden="true" class="icon chip"><use href="../assets/icons.svg?v=7#chip"/></svg>技能</h2>
@@ -160,22 +157,22 @@
         </div>
         <div class="card">
           <h3><a href="https://github.com/Inferact/amd-kernels" target="_blank" rel="noopener">Inferact/amd-kernels</a></h3>
-          <p>面向 vLLM 的 AMD 内核集合：针对 AMD Instinct MI355X / MI350X 的 FlyDSL 内核，在上游 AITER 改动合并之前，让新模型在发布当天即可获得支持。</p>
+          <p>为 vLLM 开发 FlyDSL 内核，让新模型在上游支持合入前就能在 AMD GPU 上运行。</p>
           <div class="card-meta"><a href="https://github.com/Inferact/amd-kernels/pulls?q=is%3Apr+author%3AFangzhou-Ai" target="_blank" rel="noopener">我的 PR ↗</a></div>
         </div>
         <div class="card">
           <h3><a href="https://github.com/ROCm/aiter" target="_blank" rel="noopener">ROCm/aiter</a></h3>
-          <p>面向 ROCm 的 AI 张量引擎。为 MI355X 贡献 FlyDSL 内核与调优，包括融合的异构 MXFP4/FP8 共享专家 MoE。</p>
+          <p>面向 ROCm 的 AI 张量引擎。贡献 FlyDSL 内核与调优，包括融合的异构 MXFP4/FP8 共享专家 MoE。</p>
           <div class="card-meta"><a href="https://github.com/ROCm/aiter/pulls?q=is%3Apr+author%3AFangzhou-Ai" target="_blank" rel="noopener">我的 PR ↗</a></div>
         </div>
         <div class="card">
           <h3><a href="https://github.com/vllm-project/recipes" target="_blank" rel="noopener">vllm-project/recipes</a></h3>
-          <p>DeepSeek、MiniMax 和 Kimi 系列模型在 ROCm / MI355X 上的部署配方与调优指南。</p>
+          <p>DeepSeek、MiniMax 和 Kimi 系列模型在 ROCm 上的部署配方与调优指南。</p>
           <div class="card-meta"><a href="https://github.com/vllm-project/recipes/pulls?q=is%3Apr+author%3AFangzhou-Ai" target="_blank" rel="noopener">我的 PR ↗</a></div>
         </div>
         <div class="card">
           <h3><a href="https://github.com/SemiAnalysisAI/InferenceX" target="_blank" rel="noopener">SemiAnalysisAI/InferenceX</a></h3>
-          <p>AMD MI355X 上 vLLM 基准测试的配置与调优。</p>
+          <p>AMD GPU 上 vLLM 基准测试的配置与调优。</p>
           <div class="card-meta"><a href="https://github.com/SemiAnalysisAI/InferenceX/pulls?q=is%3Apr+author%3AFangzhou-Ai" target="_blank" rel="noopener">我的 PR ↗</a></div>
         </div>
         <div class="card">
@@ -197,7 +194,7 @@
         </li>
         <li>
           <div class="when">2026 年 10 月</div>
-          <h3>MI355X 上 DeepSeek V4 与 V4.1 的 mono 解码层</h3>
+          <h3>DeepSeek V4 与 V4.1 的 mono 解码层</h3>
           <p><a href="https://github.com/vllm-project/vllm/pull/60397" target="_blank" rel="noopener">#60397</a>, <a href="https://github.com/vllm-project/vllm/pull/61082" target="_blank" rel="noopener">#61082</a>, <a href="https://github.com/vllm-project/vllm/pull/62131" target="_blank" rel="noopener">#62131</a>, <a href="https://github.com/vllm-project/vllm/pull/61482" target="_blank" rel="noopener">#61482</a></p>
         </li>
         <li>
@@ -206,7 +203,7 @@
         </li>
         <li>
           <div class="when">2026 年 9 月</div>
-          <h3><a href="https://github.com/vllm-project/vllm/pull/58510" target="_blank" rel="noopener">MXFP8 GEMM on native 32x32 block scales for gfx950</a></h3>
+          <h3><a href="https://github.com/vllm-project/vllm/pull/58510" target="_blank" rel="noopener">MXFP8 GEMM with native 32×32 block scales</a></h3>
         </li>
         <li>
           <div class="when">2026 年 9 月</div>
@@ -214,7 +211,7 @@
         </li>
         <li>
           <div class="when">2026 年 8 月</div>
-          <h3><a href="https://github.com/vllm-project/vllm/pull/52212" target="_blank" rel="noopener">Optimize Triton sparse-MLA decode on gfx950</a></h3>
+          <h3><a href="https://github.com/vllm-project/vllm/pull/52212" target="_blank" rel="noopener">Optimize Triton sparse-MLA decode</a></h3>
         </li>
         <li>
           <div class="when">2026 年 6 月</div>
@@ -239,7 +236,7 @@
         <li>
           <div class="pub-title"><a href="https://doi.org/10.1063/5.0280648" target="_blank" rel="noopener">Spin wave assisted synchronization in 2D arrays of spin torque oscillators</a></div>
           <div><strong>F. Ai</strong>, J. Duan, V. Lomakin</div>
-          <div class="pub-venue">Applied Physics Letters 127 (16) (2025)</div>
+          <div class="pub-venue">Applied Physics Letters 127 (16), 162401 (2025)</div>
         </li>
         <li>
           <div class="pub-title"><a href="https://doi.org/10.1016/j.jmmm.2025.172776" target="_blank" rel="noopener">Periodic micromagnetic finite element method</a></div>
