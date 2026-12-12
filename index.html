@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fangzhou Ai (艾方洲)</title>
+  <meta name="description" content="Fangzhou Ai works on massively parallel GPU computing, GPU kernels and LLM inference at AMD. He is a vLLM committer for AMD GPU / ROCm.">
+  <meta property="og:title" content="Fangzhou Ai (艾方洲)">
+  <meta property="og:description" content="GPU computing for 3D imaging, spin waves, periodic Green’s functions and LLM inference at AMD.">
+  <meta property="og:type" content="website">
+  <link rel="alternate" hreflang="en" href="https://fangzhou-ai.github.io/portfolio/">
+  <link rel="alternate" hreflang="zh-CN" href="https://fangzhou-ai.github.io/portfolio/zh/">
+  <link rel="icon" href="assets/mark.svg">
+  <script>
+    // Apply a saved theme before first paint.
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/style.css?v=11">
+  <noscript><style>.panel[hidden] { display: block !important; margin-bottom: 56px; } .tabs, #theme-toggle { display: none; }</style></noscript>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#about" data-tab-link><img src="assets/mark.svg" alt="" width="33" height="33">Fangzhou Ai</a>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button role="tab" id="tab-about" data-tab="about" aria-controls="panel-about" aria-selected="true">About</button>
+        <button role="tab" id="tab-opensource" data-tab="opensource" aria-controls="panel-opensource" aria-selected="false" tabindex="-1">Open source</button>
+        <button role="tab" id="tab-publications" data-tab="publications" aria-controls="panel-publications" aria-selected="false" tabindex="-1">Publications</button>
+      </nav>
+      <a class="lang-link" href="zh/" lang="zh-CN" hreflang="zh-CN"><svg aria-hidden="true" class="icon globe"><use href="assets/icons.svg?v=7#globe"/></svg>中文</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme"><svg aria-hidden="true" class="icon sun"><use href="assets/icons.svg?v=7#sun"/></svg><svg aria-hidden="true" class="icon moon"><use href="assets/icons.svg?v=7#moon"/></svg></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- About -->
+    <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0">
+      <div class="hero">
+        <div class="intro">
+          <p class="location"><svg aria-hidden="true" class="icon pin"><use href="assets/icons.svg?v=7#pin"/></svg>Santa Clara, California</p>
+          <h1>Fangzhou Ai <span class="alt-name" lang="zh-CN">艾方洲</span></h1>
+          <p class="tagline">Massively parallel GPU computing</p>
+          <p class="role">GPU kernels &amp; LLM inference at <strong>AMD</strong> <span>·</span> <strong>vLLM</strong> committer</p>
+          <ul class="links">
+            <li><a href="https://github.com/Fangzhou-Ai" rel="me noopener" target="_blank"><svg aria-hidden="true" class="icon github"><use href="assets/icons.svg?v=7#github"/></svg>GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/fangzhou-ai/" rel="me noopener" target="_blank"><svg aria-hidden="true" class="icon linkedin"><use href="assets/icons.svg?v=7#linkedin"/></svg>LinkedIn</a></li>
+            <li><a href="https://scholar.google.com/citations?hl=en&amp;user=CB4s4JgAAAAJ" rel="me noopener" target="_blank"><svg aria-hidden="true" class="icon scholar"><use href="assets/icons.svg?v=7#scholar"/></svg>Google Scholar</a></li>
+            <li><a href="https://orcid.org/0000-0001-8652-1082" rel="me noopener" target="_blank"><svg aria-hidden="true" class="icon orcid"><use href="assets/icons.svg?v=7#orcid"/></svg>ORCID</a></li>
+          </ul>
+        </div>
+        <div class="scene" hidden aria-hidden="true">
+          <span hidden><b>01a</b>Coherent X-ray diffraction</span>
+          <span hidden><b>01b</b>3D CXDI reconstruction</span>
+          <span hidden><b>02</b>Spin-wave interference</span>
+          <span hidden><b>03</b>Periodic Green’s functions</span>
+          <span hidden><b>04a</b>LLM inference · Matrix tiles</span>
+          <span hidden><b>04b</b>LLM inference · Token decoding</span>
+        </div>
+      </div>
+
+      <section class="research" aria-labelledby="research-heading">
+        <h2 id="research-heading">From computational physics to LLM inference</h2>
+        <p>At UC San Diego, I used GPUs for all three strands of my doctoral research. In each project I faced a question that still guides my work at AMD. How can I divide a computation so that thousands of GPU threads can work on it at once?</p>
+        <div class="directions">
+          <article>
+            <h3><b aria-hidden="true">01</b>Fast 3D CXDI reconstruction</h3>
+            <p>I split 3D reconstruction into coupled 2D phase retrieval problems. Solving them on GPUs let us reconstruct a sample in real time from coherent X-ray diffraction data.</p>
+            <a href="https://doi.org/10.1103/PhysRevLett.134.236202" target="_blank" rel="noopener">Phys. Rev. Lett. 2025 ↗</a>
+          </article>
+          <article>
+            <h3><b aria-hidden="true">02</b>Spin-wave synchronization</h3>
+            <p>I simulated 2D arrays of spin-torque oscillators on GPUs to study how spin waves traveling between oscillators bring them into sync.</p>
+            <a href="https://doi.org/10.1063/5.0280648" target="_blank" rel="noopener">Appl. Phys. Lett. 2025 ↗</a>
+          </article>
+          <article>
+            <h3><b aria-hidden="true">03</b>Periodic Green’s functions</h3>
+            <p>I used FFT-based periodic interpolation (FFT-PIM) on GPUs to compute the combined potential of an infinite array of sources within a single unit cell.</p>
+            <a href="https://doi.org/10.1016/j.cpc.2024.109291" target="_blank" rel="noopener">Comput. Phys. Commun. 2024 ↗</a>
+          </article>
+        </div>
+      </section>
+
+      <div class="profile">
+        <div>
+          <h2><b aria-hidden="true">04</b>LLM inference at AMD</h2>
+          <p>Today I work on the time it takes a language model to generate each token on AMD Instinct MI355X GPUs. One way I cut that time is to fuse several operations into a single GPU kernel, reducing how often intermediate results travel to and from memory.</p>
+          <p>Most of my work goes into <a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">vLLM</a>'s ROCm backend: decode-path attention kernels, fused MoE and router kernels, low-precision GEMMs (MXFP4, MXFP8, FP8, NVFP4), and "mono" decode layers that fuse a layer's kernels together. The models I have targeted include DeepSeek V4 / V4.1, MiniMax-M3 / M3.1 and Kimi K3. In December 2026 I became a vLLM committer for AMD GPU / ROCm integration and performance.</p>
+          <p>Alongside vLLM, I contribute kernels and tuning to <a href="https://github.com/ROCm/aiter" target="_blank" rel="noopener">ROCm/AITER</a>, AMD's AI Tensor Engine for ROCm, and to <a href="https://github.com/Inferact/amd-kernels" target="_blank" rel="noopener">Inferact/amd-kernels</a>, a FlyDSL kernel library that gives vLLM day-0 support for new models on AMD GPUs. I also write ROCm serving recipes and AMD benchmark configurations.</p>
+        </div>
+        <div>
+          <h2><svg aria-hidden="true" class="icon chip"><use href="assets/icons.svg?v=7#chip"/></svg>Skills</h2>
+          <ul class="tags">
+            <li>GPU kernels</li>
+            <li>LLM inference performance</li>
+            <li>ROCm</li>
+            <li>FlyDSL</li>
+            <li>Triton / Gluon</li>
+            <li>HIP</li>
+            <li>CUDA</li>
+            <li>Fused MoE</li>
+            <li>Sparse MLA attention</li>
+            <li>Quantized GEMM (MXFP4 / MXFP8 / FP8 / NVFP4)</li>
+            <li>Kernel fusion</li>
+            <li>Tensor-, expert- and data-parallel serving</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Education</h2>
+      <ul class="timeline">
+        <li>
+          <div class="when">2024</div>
+          <h3>Ph.D., Electrical Engineering (Applied Physics) · UC San Diego</h3>
+          <p>Dissertation: <a href="https://escholarship.org/uc/item/8xq3f2c0" target="_blank" rel="noopener">High-performance computational techniques for x-ray imaging and micromagnetic analysis of periodic arrays</a>. Advisor: Prof. Vitaliy Lomakin.</p>
+        </li>
+        <li>
+          <div class="when">2020</div>
+          <h3>M.S., Electrical Engineering (Applied Physics) · UC San Diego</h3>
+        </li>
+        <li>
+          <div class="when">2018</div>
+          <h3>B.S., Physics · Zhejiang University</h3>
+          <p>Undergraduate research on scanning tunneling microscopy in Prof. Yi Yin's group.</p>
+        </li>
+      </ul>
+
+      <h2>Writing</h2>
+      <ul class="timeline">
+        <li>
+          <div class="when">November 2026 · vLLM blog · co-author</div>
+          <h3><a href="https://vllm.ai/blog/2026-11-18-flydsl-monokernels" target="_blank" rel="noopener">Keeping Agents Fast: High-Interactivity Decode with FlyDSL MonoKernels in vLLM</a></h3>
+        </li>
+        <li>
+          <div class="when">November 2026 · AMD ROCm blog · co-author</div>
+          <h3><a href="https://rocm.blogs.amd.com/software-tools-optimization/flydsl-mono-atom/README.html" target="_blank" rel="noopener">FlyDSL Mono Kernels for High-Interactivity LLM Serving in ATOM</a></h3>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Open source -->
+    <section class="panel" id="panel-opensource" role="tabpanel" aria-labelledby="tab-opensource" tabindex="0" hidden>
+      <h2>Open source</h2>
+
+      <div class="cards">
+        <div class="card">
+          <h3><a href="https://github.com/vllm-project/vllm" target="_blank" rel="noopener">vllm-project/vllm</a></h3>
+          <p>Committer for AMD GPU / ROCm integration and performance since December 2026. Decode attention, fused MoE, quantized GEMMs and mono decode layers for the ROCm backend.</p>
+          <div class="card-meta"><a href="https://github.com/vllm-project/vllm/pulls?q=is%3Apr+author%3AFangzhou-Ai+is%3Amerged" target="_blank" rel="noopener">Merged pull requests ↗</a></div>
+        </div>
+        <div class="card">
+          <h3><a href="https://github.com/Inferact/amd-kernels" target="_blank" rel="noopener">Inferact/amd-kernels</a></h3>
+          <p>A collection of AMD kernels for vLLM: FlyDSL kernels for AMD Instinct MI355X / MI350X that give new models day-0 support while the upstream AITER changes merge.</p>
+          <div class="card-meta"><a href="https://github.com/Inferact/amd-kernels/pulls?q=is%3Apr+author%3AFangzhou-Ai" target="_blank" rel="noopener">My pull requests ↗</a></div>
+        </div>
+        <div class="card">
+          <h3><a href="https://github.com/ROCm/aiter" target="_blank" rel="noopener">ROCm/aiter</a></h3>
+          <p>AI Tensor Engine for ROCm. FlyDSL kernels and tuning for MI355X, including the fused heterogeneous MXFP4/FP8 shared-expert MoE.</p>
+          <div class="card-meta"><a href="https://github.com/ROCm/aiter/pulls?q=is%3Apr+author%3AFangzhou-Ai" target="_blank" rel="noopener">My pull requests ↗</a></div>
+        </div>
+        <div class="card">
+          <h3><a href="https://github.com/vllm-project/recipes" target="_blank" rel="noopener">vllm-project/recipes</a></h3>
+          <p>ROCm / MI355X serving recipes and tuning guides for DeepSeek, MiniMax and Kimi models.</p>
+          <div class="card-meta"><a href="https://github.com/vllm-project/recipes/pulls?q=is%3Apr+author%3AFangzhou-Ai" target="_blank" rel="noopener">My pull requests ↗</a></div>
+        </div>
+        <div class="card">
+          <h3><a href="https://github.com/SemiAnalysisAI/InferenceX" target="_blank" rel="noopener">SemiAnalysisAI/InferenceX</a></h3>
+          <p>Configuration and tuning of the AMD MI355X vLLM benchmark runs.</p>
+          <div class="card-meta"><a href="https://github.com/SemiAnalysisAI/InferenceX/pulls?q=is%3Apr+author%3AFangzhou-Ai" target="_blank" rel="noopener">My pull requests ↗</a></div>
+        </div>
+        <div class="card">
+          <h3><a href="https://github.com/Fangzhou-Ai/TeamRedBench" target="_blank" rel="noopener">TeamRedBench</a></h3>
+          <p>A tool for benchmarking AMD GPUs.</p>
+          <div class="card-meta">Personal project · Python</div>
+        </div>
+      </div>
+
+      <h2>Selected vLLM pull requests</h2>
+      <ul class="timeline">
+        <li>
+          <div class="when">November 2026</div>
+          <h3><a href="https://github.com/vllm-project/vllm/pull/66644" target="_blank" rel="noopener">Wire AITER MegaMoE into the DeepSeek V4.1 model</a></h3>
+        </li>
+        <li>
+          <div class="when">November 2026</div>
+          <h3><a href="https://github.com/vllm-project/vllm/pull/65508" target="_blank" rel="noopener">MiniMax-M3.1: emit the o_proj MXFP8 input from the NVFP4 sparse decode kernel</a></h3>
+        </li>
+        <li>
+          <div class="when">October 2026</div>
+          <h3>Mono decode layers for DeepSeek V4 and V4.1 on MI355X</h3>
+          <p><a href="https://github.com/vllm-project/vllm/pull/60397" target="_blank" rel="noopener">#60397</a>, <a href="https://github.com/vllm-project/vllm/pull/61082" target="_blank" rel="noopener">#61082</a>, <a href="https://github.com/vllm-project/vllm/pull/62131" target="_blank" rel="noopener">#62131</a>, <a href="https://github.com/vllm-project/vllm/pull/61482" target="_blank" rel="noopener">#61482</a></p>
+        </li>
+        <li>
+          <div class="when">September 2026</div>
+          <h3><a href="https://github.com/vllm-project/vllm/pull/58819" target="_blank" rel="noopener">Opt-in a4w4 (FP4 activation) MoE for DeepSeek V4.1 on AITER</a></h3>
+        </li>
+        <li>
+          <div class="when">September 2026</div>
+          <h3><a href="https://github.com/vllm-project/vllm/pull/58510" target="_blank" rel="noopener">MXFP8 GEMM on native 32x32 block scales for gfx950</a></h3>
+        </li>
+        <li>
+          <div class="when">September 2026</div>
+          <h3><a href="https://github.com/vllm-project/vllm/pull/53161" target="_blank" rel="noopener">DeepSeek V4: fuse native FP8 shared expert with MXFP4 routed experts</a></h3>
+        </li>
+        <li>
+          <div class="when">August 2026</div>
+          <h3><a href="https://github.com/vllm-project/vllm/pull/52212" target="_blank" rel="noopener">Optimize Triton sparse-MLA decode on gfx950</a></h3>
+        </li>
+        <li>
+          <div class="when">June 2026</div>
+          <h3><a href="https://github.com/vllm-project/vllm/pull/46474" target="_blank" rel="noopener">Fused shared expert for MiniMax M3</a></h3>
+        </li>
+        <li>
+          <div class="when">June 2026</div>
+          <h3><a href="https://github.com/vllm-project/vllm/pull/44899" target="_blank" rel="noopener">Flash-decode split-K decode attention kernel for DeepSeek V4</a></h3>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Publications -->
+    <section class="panel" id="panel-publications" role="tabpanel" aria-labelledby="tab-publications" tabindex="0" hidden>
+      <h2>Journal articles</h2>
+      <ul class="pubs">
+        <li>
+          <div class="pub-title"><a href="https://doi.org/10.1103/PhysRevLett.134.236202" target="_blank" rel="noopener">Real-Time 3D Coherent X-Ray Diffraction Imaging</a></div>
+          <div><strong>F. Ai</strong>, O. Shpyrko, V. Lomakin</div>
+          <div class="pub-venue">Physical Review Letters 134, 236202 (2025)</div>
+        </li>
+        <li>
+          <div class="pub-title"><a href="https://doi.org/10.1063/5.0280648" target="_blank" rel="noopener">Spin wave assisted synchronization in 2D arrays of spin torque oscillators</a></div>
+          <div><strong>F. Ai</strong>, J. Duan, V. Lomakin</div>
+          <div class="pub-venue">Applied Physics Letters 127 (16) (2025)</div>
+        </li>
+        <li>
+          <div class="pub-title"><a href="https://doi.org/10.1016/j.jmmm.2025.172776" target="_blank" rel="noopener">Periodic micromagnetic finite element method</a></div>
+          <div><strong>F. Ai</strong>, J. Duan, V. Lomakin</div>
+          <div class="pub-venue">Journal of Magnetism and Magnetic Materials 615, 172776 (2025) · <a href="https://arxiv.org/abs/2409.13958" target="_blank" rel="noopener">arXiv</a></div>
+        </li>
+        <li>
+          <div class="pub-title"><a href="https://doi.org/10.1109/TMAG.2025.3535711" target="_blank" rel="noopener">Periodic Phase Diagrams in Micromagnetics With an Eigenvalue Solver</a></div>
+          <div><strong>F. Ai</strong>, Z. Lin, J. Duan, V. Lomakin</div>
+          <div class="pub-venue">IEEE Transactions on Magnetics 61 (9), 1–5 (2025) · <a href="https://arxiv.org/abs/2411.07629" target="_blank" rel="noopener">arXiv</a></div>
+        </li>
+        <li>
+          <div class="pub-title"><a href="https://doi.org/10.1038/s41563-024-02085-7" target="_blank" rel="noopener">Correlated spin-wave generation and domain-wall oscillation in a topologically textured magnetic film</a></div>
+          <div>C. Liu, <strong>F. Ai</strong>, S. Reisbick, A. Zong, A. Pofelski, M.-G. Han, F. Camino, C. Jing, V. Lomakin, Y. Zhu</div>
+          <div class="pub-venue">Nature Materials 24 (3), 406–413 (2025)</div>
+        </li>
+        <li>
+          <div class="pub-title"><a href="https://doi.org/10.1016/j.cpc.2024.109291" target="_blank" rel="noopener">Fast Fourier Transform periodic interpolation method for superposition sums in a periodic unit cell</a></div>
+          <div><strong>F. Ai</strong>, V. Lomakin</div>
+          <div class="pub-venue">Computer Physics Communications 304, 109291 (2024)</div>
+        </li>
+        <li>
+          <div class="pub-title"><a href="https://doi.org/10.1038/s41467-021-21318-w" target="_blank" rel="noopener">Observation of an electronic order along [110] direction in FeSe</a></div>
+          <div>K. Bu, W. Zhang, Y. Fei, Y. Zheng, <strong>F. Ai</strong>, Z. Wu, Q. Wang, H. Wo, J. Zhao, Y. Yin</div>
+          <div class="pub-venue">Nature Communications 12, 1385 (2021)</div>
+        </li>
+        <li>
+          <div class="pub-title"><a href="https://doi.org/10.1103/PhysRevResearch.2.023419" target="_blank" rel="noopener">Projective quasiparticle interference of a single scatterer to analyze the electronic band structure of ZrSiS</a></div>
+          <div>W. Zhang, K. Bu, <strong>F. Ai</strong>, Z. Wu, Y. Fei, Y. Zheng, J. Du, M. Fang, Y. Yin</div>
+          <div class="pub-venue">Physical Review Research 2, 023419 (2020)</div>
+        </li>
+        <li>
+          <div class="pub-title"><a href="https://doi.org/10.1103/PhysRevB.100.155127" target="_blank" rel="noopener">Study of intrinsic defect states of FeSe with scanning tunneling microscopy</a></div>
+          <div>K. Bu, B. Wang, W. Zhang, Y. Fei, Y. Zheng, <strong>F. Ai</strong>, Z. Wu, Q. Wang, H. Wo, J. Zhao, C. Jin, Y. Yin</div>
+          <div class="pub-venue">Physical Review B 100, 155127 (2019)</div>
+        </li>
+      </ul>
+
+      <h2>Preprints</h2>
+      <ul class="pubs">
+        <li>
+          <div class="pub-title"><a href="https://arxiv.org/abs/2608.12107" target="_blank" rel="noopener">Avatar-Forever: Decoupled Parallel Training for High-Quality Real-Time Infinite Avatars</a></div>
+          <div>R. Li, Z. Ma, <strong>F. Ai</strong>, L. Zhang</div>
+          <div class="pub-venue">arXiv:2608.12107 (2026)</div>
+        </li>
+        <li>
+          <div class="pub-title"><a href="https://arxiv.org/abs/2604.10103" target="_blank" rel="noopener">Long-Horizon Streaming Video Generation via Hybrid Attention with Decoupled Distillation</a></div>
+          <div>R. Li, T. Yang, <strong>F. Ai</strong>, T. Wu, S. Wen, B. Peng, L. Zhang</div>
+          <div class="pub-venue">arXiv:2604.10103 (2026)</div>
+        </li>
+        <li>
+          <div class="pub-title"><a href="https://arxiv.org/abs/2311.10614" target="_blank" rel="noopener">A Self-enhancement Approach for Domain-specific Chatbot Training via Knowledge Mining and Digest</a></div>
+          <div>R. Zhang, L. Gao, C. Zheng, Z. Fan, G. Lai, Z. Zhang, <strong>F. Ai</strong>, Y. Yang, H. Yang</div>
+          <div class="pub-venue">arXiv:2311.10614 (2023)</div>
+        </li>
+      </ul>
+      <p class="muted">Also on <a href="https://scholar.google.com/citations?hl=en&amp;user=CB4s4JgAAAAJ" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://orcid.org/0000-0001-8652-1082" target="_blank" rel="noopener">ORCID</a>.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© <span id="year">2026</span> Fangzhou Ai (艾方洲) · Hosted on GitHub Pages</div>
+  </footer>
+
+  <canvas id="field" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none"></canvas>
+  <script src="assets/app.js?v=7"></script>
+  <script src="assets/field.js?v=12"></script>
+</body>
+</html>

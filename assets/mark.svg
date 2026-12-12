@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="glint" x2="0.85" y2="1">
+      <stop stop-color="#67f6ff"/><stop offset=".52" stop-color="#539aff"/><stop offset="1" stop-color="#9766ff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#glint)" d="m18 1 17 9-17 9L1 10Zm-12 14 12 6.4L30 15l5 2.7-17 9-17-9Zm0 7.7 12 6.4 12-6.4 5 2.7-17 9-17-9Z"/>
+</svg>
