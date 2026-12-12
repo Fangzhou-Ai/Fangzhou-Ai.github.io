@@ -18,7 +18,7 @@
       if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=11">
+  <link rel="stylesheet" href="assets/style.css?v=13">
   <noscript><style>.panel[hidden] { display: block !important; margin-bottom: 56px; } .tabs, #theme-toggle { display: none; }</style></noscript>
 </head>
 <body>
@@ -67,18 +67,28 @@
         <div class="directions">
           <article>
             <h3><b aria-hidden="true">01</b>Fast 3D CXDI reconstruction</h3>
-            <p>I split 3D reconstruction into coupled 2D phase retrieval problems. Solving them on GPUs let us reconstruct a sample in real time from coherent X-ray diffraction data.</p>
+            <p>I developed the carousel phase retrieval algorithm (CPRA) with my collaborators to reconstruct 3D structures from coherent X-ray diffraction data.</p>
+            <p>We split the reconstruction into 2D projections, one per measurement angle. Each projection draws on its neighbors as the reconstruction improves. Running these calculations in parallel on GPUs made real-time 3D reconstruction possible during the experiment.</p>
             <a href="https://doi.org/10.1103/PhysRevLett.134.236202" target="_blank" rel="noopener">Phys. Rev. Lett. 2025 ↗</a>
           </article>
           <article>
-            <h3><b aria-hidden="true">02</b>Spin-wave synchronization</h3>
-            <p>I simulated 2D arrays of spin-torque oscillators on GPUs to study how spin waves traveling between oscillators bring them into sync.</p>
-            <a href="https://doi.org/10.1063/5.0280648" target="_blank" rel="noopener">Appl. Phys. Lett. 2025 ↗</a>
+            <h3><b aria-hidden="true">02</b>Spin-wave dispersion and synchronization</h3>
+            <p>As second author on our <em>Nature Materials</em> paper, I extended the theoretical calculation of spin-wave dispersion from the special cases of 0° and 90° to arbitrary propagation angles. The predicted curves closely matched both micromagnetic simulations and experimental measurements.</p>
+            <p>I also simulated 2D arrays of spin-torque oscillators on GPUs to study how spin waves synchronize the oscillators.</p>
+            <div class="papers">
+              <a href="https://doi.org/10.1038/s41563-024-02085-7" target="_blank" rel="noopener">Nature Materials 2025 ↗</a>
+              <a href="https://doi.org/10.1063/5.0280648" target="_blank" rel="noopener">Appl. Phys. Lett. 2025 ↗</a>
+            </div>
           </article>
           <article>
             <h3><b aria-hidden="true">03</b>Periodic Green’s functions</h3>
-            <p>I used FFT-based periodic interpolation (FFT-PIM) on GPUs to compute the combined potential of an infinite array of sources within a single unit cell.</p>
-            <a href="https://doi.org/10.1016/j.cpc.2024.109291" target="_blank" rel="noopener">Comput. Phys. Commun. 2024 ↗</a>
+            <p>I used FFT-based periodic interpolation (FFT-PIM) on GPUs to compute the potential of an infinite array of sources within one unit cell.</p>
+            <p>In JMMM, I used periodic finite elements to solve the Landau–Lifshitz–Gilbert (LLG) equation in time. In IEEE Transactions on Magnetics, I solved the linearized periodic LLG eigenproblem in wavevector space to obtain mode frequencies and profiles.</p>
+            <div class="papers">
+              <a href="https://doi.org/10.1016/j.cpc.2024.109291" target="_blank" rel="noopener">Comput. Phys. Commun. 2024 ↗</a>
+              <a href="https://doi.org/10.1016/j.jmmm.2025.172776" target="_blank" rel="noopener">JMMM 2025 ↗</a>
+              <a href="https://doi.org/10.1109/TMAG.2025.3535711" target="_blank" rel="noopener">IEEE Trans. Magn. 2025 ↗</a>
+            </div>
           </article>
         </div>
       </section>

@@ -18,7 +18,7 @@
       if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="../assets/style.css?v=11">
+  <link rel="stylesheet" href="../assets/style.css?v=13">
   <noscript><style>.panel[hidden] { display: block !important; margin-bottom: 56px; } .tabs, #theme-toggle { display: none; }</style></noscript>
 </head>
 <body>
@@ -67,18 +67,28 @@
         <div class="directions">
           <article>
             <h3><b aria-hidden="true">01</b>3D CXDI 快速重建</h3>
-            <p>我把三维重建拆成一组相互关联的二维相位恢复问题，在 GPU 上从相干 X 射线衍射数据实时重建样品的三维结构。</p>
+            <p>我和合作者提出了轮转相位恢复算法（CPRA），用相干 X 射线衍射数据重建样品的三维结构。</p>
+            <p>我们把三维重建拆成多个二维投影的相位恢复问题，每个投影对应一个测量角度。迭代时，相邻角度的投影互相提供约束。借助 GPU 并行计算，我们能在实验进行的同时实时重建样品的三维结构。</p>
             <a href="https://doi.org/10.1103/PhysRevLett.134.236202" target="_blank" rel="noopener">Phys. Rev. Lett. 2025 ↗</a>
           </article>
           <article>
-            <h3><b aria-hidden="true">02</b>自旋波与同步</h3>
-            <p>我在 GPU 上模拟二维自旋转矩振荡器阵列，研究自旋波如何在振荡器之间传播，让它们同步振荡。</p>
-            <a href="https://doi.org/10.1063/5.0280648" target="_blank" rel="noopener">Appl. Phys. Lett. 2025 ↗</a>
+            <h3><b aria-hidden="true">02</b>自旋波色散与同步</h3>
+            <p>在我担任第二作者的 <em>Nature Materials</em> 论文中，我将自旋波的理论色散计算从 0° 和 90° 两个特殊情形推广到任意传播角度。理论曲线与微磁模拟和实验结果高度吻合。</p>
+            <p>我还在 GPU 上模拟了二维自旋转矩振荡器阵列，研究自旋波如何让振荡器同步。</p>
+            <div class="papers">
+              <a href="https://doi.org/10.1038/s41563-024-02085-7" target="_blank" rel="noopener">Nature Materials 2025 ↗</a>
+              <a href="https://doi.org/10.1063/5.0280648" target="_blank" rel="noopener">Appl. Phys. Lett. 2025 ↗</a>
+            </div>
           </article>
           <article>
             <h3><b aria-hidden="true">03</b>周期性格林函数</h3>
-            <p>我在 GPU 上用基于快速傅里叶变换的周期插值法（FFT-PIM），加速计算无限周期阵列中各个源在一个晶胞内产生的总势。</p>
-            <a href="https://doi.org/10.1016/j.cpc.2024.109291" target="_blank" rel="noopener">Comput. Phys. Commun. 2024 ↗</a>
+            <p>我用基于快速傅里叶变换的周期插值法（FFT-PIM），在 GPU 上加速计算无限周期阵列在单个晶胞内产生的总势。</p>
+            <p>在 JMMM 的工作中，我用周期有限元法在时域求解 LLG 方程，模拟磁化随时间的演化。在 IEEE Transactions on Magnetics 的工作中，我将周期性 LLG 方程线性化，在波矢空间求解本征值问题，得到各个波矢对应的本征频率与模态。</p>
+            <div class="papers">
+              <a href="https://doi.org/10.1016/j.cpc.2024.109291" target="_blank" rel="noopener">Comput. Phys. Commun. 2024 ↗</a>
+              <a href="https://doi.org/10.1016/j.jmmm.2025.172776" target="_blank" rel="noopener">JMMM 2025 ↗</a>
+              <a href="https://doi.org/10.1109/TMAG.2025.3535711" target="_blank" rel="noopener">IEEE Trans. Magn. 2025 ↗</a>
+            </div>
           </article>
         </div>
       </section>
