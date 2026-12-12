@@ -150,7 +150,13 @@ h1 { font-size: clamp(3.5rem, 5.8vw, 5rem); letter-spacing: -.06em; line-height:
 }
 .scene span { display: flex; align-items: center; gap: 11px; animation: arrive .55s ease-out; }
 .scene span::after { content: ""; width: 32px; height: 1px; background: var(--accent); }
-.scene b, .directions b, .profile b { color: var(--accent); font: 500 .92rem var(--mono); }
+.scene b, .directions b, .profile b {
+  flex: none;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  color: var(--accent);
+  font: 500 .92rem var(--mono);
+}
 .research { padding: 42px 0; border-bottom: 1px solid var(--border); }
 .research h2 { margin: 0 0 13px; }
 .research > p { max-width: 880px; font-size: 1.05rem; }
@@ -159,6 +165,7 @@ h1 { font-size: clamp(3.5rem, 5.8vw, 5rem); letter-spacing: -.06em; line-height:
 .directions h3 { display: flex; align-items: baseline; gap: 11px; }
 .directions p { margin: 10px 0 15px; font-size: .965rem; }
 .directions p + p { margin-top: 0; }
+.directions a + p { margin-top: 16px; }
 .directions a { color: var(--blue); font-size: .92rem; }
 .papers { display: flex; flex-wrap: wrap; gap: 3px 16px; }
 .profile { display: grid; grid-template-columns: 1.75fr 1fr; gap: 7%; padding-top: 46px; }
