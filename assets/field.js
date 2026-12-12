@@ -1,4 +1,4 @@
-// One particle lattice, six illustrative projections of GPU workloads.
+// One particle lattice, seven illustrative projections of GPU workloads.
 // These are visual metaphors, not numerical results from the papers.
 (() => {
   'use strict';
@@ -11,7 +11,10 @@
   const scenes = [...caption.children];
   const secondsPerScene = 3;
   const tau = Math.PI * 2;
-  let width, height, spacing, scale, palette, rows;
+  const sourceOffset = .185;
+  const wavelength = .218;
+  const frequency = 1.45;
+  let width, height, spacing, scale, rows;
   let originX, originY, radius, current = -1;
   let frame, last = 0, start, time = 0, scroll = 0;
   let pointerX = 0, pointerY = 0, dx = 0, dy = 0;
@@ -25,11 +28,38 @@
   }
 
   // Cache the spatial phase of each spin-wave source.
-  function source(x, y, wavelength) {
+  function source(x, y) {
     const r = Math.hypot(x, y);
     const angle = tau * r / wavelength;
     const amplitude = 1 / Math.sqrt(1 + r * 1.7);
-    return [Math.cos(angle) * amplitude, Math.sin(angle) * amplitude];
+    return [Math.cos(angle) * amplitude, Math.sin(angle) * amplitude, r];
+  }
+
+  // Project a source on the same tilted plane as the lattice below.
+  function markSource(offset, weight, pulse) {
+    if (!weight) return;
+    const x = originX + offset * scale;
+    const y = originY - offset * scale * .28 / 1.62;
+    const r = width <= 760 ? 4 : 5;
+    ctx.save();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = weight;
+    ctx.shadowBlur = 13;
+    ctx.shadowColor = offset < 0 ? '#2eeaff' : '#bb83ff';
+    ctx.fillStyle = '#fff';
+    ctx.strokeStyle = '#172756';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, tau);
+    ctx.fill();
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = ctx.shadowColor;
+    ctx.globalAlpha = weight * (1 - pulse);
+    ctx.beginPath();
+    ctx.arc(x, y, r * (1.6 + 3 * pulse), 0, tau);
+    ctx.stroke();
+    ctx.restore();
   }
 
   // A faceted particle sampled in 3D. Its scattered points converge onto
@@ -63,8 +93,8 @@
       for (let i = 0, x = -spacing; x < width + spacing * 2; i++, x += spacing) {
         const u = (x - originX) / scale;
         const v = (y - originY) / scale * 1.62 + u * .28;
-        const [a, b] = source(u, v, .385);
-        const [c, d] = source(u - .45, v + .07, .33);
+        const [a, b] = source(u + sourceOffset, v);
+        const [c, d, distanceB] = source(u - sourceOffset, v);
         // Periodic images of a localized source in a repeating unit cell.
         const k = tau / .258;
         const potential = 1 / Math.sqrt(2.15 - Math.cos(k * u) - Math.cos(k * v));
@@ -74,16 +104,23 @@
         const fringe = Math.cos(u * 39) * Math.cos(v * 22);
         // Group lanes into 8x8 blocks for the matrix computation.
         const tile = Math.floor(i / 8) - Math.floor(j / 8);
-        row.push({ x, y, a, b, c, d, cx, cy, cz, sample, fringe, distance, potential,
+        row.push({ x, y, a, b, c, d, distanceB, cx, cy, cz, sample, fringe, distance, potential,
           block: Math.floor(i / 8), stream: Math.floor(j / 8),
           tile, column: i % 8, lane: j % 8, tipX: x, tipY: y });
       }
       rows.push(row);
     }
-    palette = ctx.createLinearGradient(0, 0, width, height * .1);
-    const colors = ['#945bff', '#2985ff', '#1ce8ff', '#208cff', '#794bff', '#eb8cff'];
-    colors.forEach((color, i) => palette.addColorStop(i / (colors.length - 1), color));
     position();
+  }
+
+  // Keep the fine mesh cool. A wider spectrum travels across its bright tips.
+  function spectrum(colors, drift) {
+    const span = scale * (width <= 760 ? .58 : .49);
+    const mid = originX + drift * span;
+    const gradient = ctx.createLinearGradient(mid - span, originY + span * .36,
+      mid + span, originY - span * .36);
+    colors.forEach((color, i) => gradient.addColorStop(i / (colors.length - 1), color));
+    return gradient;
   }
 
   function smooth(t) {
@@ -93,7 +130,9 @@
 
   function draw() {
     ctx.clearRect(0, 0, width, height);
-    ctx.strokeStyle = ctx.fillStyle = palette;
+    const drift = .18 * Math.sin(tau * time / 7) + .1 * dx;
+    ctx.strokeStyle = spectrum(['#456bff', '#108cff', '#12cdd0', '#597bff', '#ac50fb', '#7340e2'], drift);
+    ctx.fillStyle = spectrum(['#8771ff', '#39b6ff', '#1de4d5', '#96f5a8', '#ffda72', '#ff8571', '#e87deb'], drift);
     ctx.globalCompositeOperation = 'lighter';
     const part = time % secondsPerScene;
     const index = Math.floor(time / secondsPerScene) % scenes.length;
@@ -107,7 +146,8 @@
     const weights = Array(scenes.length).fill(0);
     weights[index] = 1 - blend;
     weights[next] = blend;
-    const [diffraction, reconstruction, spin, periodic, inference, decode] = weights;
+    const [diffraction, reconstruction, propagation, interference, periodic, inference, decode] = weights;
+    const spin = propagation + interference;
     const cxdi = diffraction + reconstruction;
     const blocks = Math.ceil(width / (8 * spacing));
     const rotation = time * .52 + dx;
@@ -117,11 +157,14 @@
     const fieldHeight = scale * (.067 + .017 * Math.sin(time * 1.65));
     const sweep = time * 2.35;
     const phase = tau * 4 * time / (secondsPerScene * scenes.length) + scroll * .001;
-    const relative = phase + 2.6 * Math.sin(.39 * time) + dx * 3;
-    const strength = .49 + .24 * Math.sin(.52 * time + dy);
-    const ca = Math.cos(phase), sa = Math.sin(phase);
-    const cb = strength * Math.cos(relative), sb = strength * Math.sin(relative);
-    const amplitude = scale * (.083 + dy * .012);
+    // Both sources oscillate in phase. During 02b the second wave reaches
+    // each sample after a delay proportional to its distance from source B.
+    const cycles = time * frequency;
+    const ca = Math.cos(tau * cycles), sa = Math.sin(tau * cycles);
+    const front = index === 3 ? part * wavelength * frequency : 0;
+    const tileSize = Math.min(spacing * .56, 4.5);
+    const amplitude = scale * (.044 + dy * .006);
+    const wave = spin + .09 * reconstruction + .12 * periodic;
 
     for (const row of rows) {
       // Each row group is a sequence. Its newest token lights up, then
@@ -130,9 +173,11 @@
       ctx.beginPath();
       for (const p of row) {
         // Transverse components of the precessing moments.
-        const mx = p.a * ca + p.b * sa + p.c * cb + p.d * sb;
-        const my = p.b * ca - p.a * sa + p.d * cb - p.c * sb;
-        const wave = spin + .09 * reconstruction + .12 * periodic;
+        const second = front ? smooth((front - p.distanceB) / .1) : 0;
+        const real = p.a + second * p.c;
+        const imag = p.b + second * p.d;
+        const mx = real * ca + imag * sa;
+        const my = imag * ca - real * sa;
         const pulse = inference ? Math.pow(.5 + .5 * Math.cos(p.tile * 1.2 - sweep), 6) : 0;
         const lift = (p.potential - .65) * fieldHeight;
         const age = head - p.block;
@@ -142,9 +187,9 @@
         p.tipY = p.y + wave * my * amplitude - periodic * lift +
           inference * ((3.5 - p.lane) * spacing * .23 - pulse * 10) +
           decode * ((3.5 - p.lane) * spacing * .48 - token * 5);
-        p.size = spin * (1.55 + mx * .7) + periodic * (.55 + p.potential) +
-          inference * (1.1 + pulse * 3.7) + cxdi * (.55 + 4.4 * speckle ** 2) +
-          decode * token * spacing * .66;
+        p.size = spin * (1.45 + mx * .75) + periodic * (.55 + p.potential) +
+          inference * (1.1 + pulse * (tileSize - 1.1)) + cxdi * (.55 + 4.4 * speckle ** 2) +
+          decode * token * spacing * .49;
         // Connect the field before moving particles into the point cloud.
         if (spin || periodic) ctx.lineTo(p.tipX, p.tipY);
         if (cxdi && p.sample) {
@@ -180,6 +225,8 @@
       ctx.globalAlpha = .86;
       ctx.fill();
     }
+    markSource(-sourceOffset, spin, cycles % 1);
+    markSource(sourceOffset, spin * smooth(front / .06), cycles % 1);
   }
 
   function animate(now) {
