@@ -9,7 +9,11 @@
   const hero = document.querySelector('.hero');
   const caption = hero.querySelector('.scene');
   const scenes = [...caption.children];
-  const secondsPerScene = 3;
+  // Keep the two spin-wave scenes together for six seconds. The second
+  // source needs an extra second for its wavefront to reach the first.
+  const durations = [3, 3, 2, 4, 3, 3, 3];
+  const cycleLength = durations.reduce((sum, duration) => sum + duration, 0);
+  const transition = .8;
   const tau = Math.PI * 2;
   const sourceOffset = .185;
   const wavelength = .218;
@@ -134,9 +138,12 @@
     ctx.strokeStyle = spectrum(['#456bff', '#108cff', '#12cdd0', '#597bff', '#ac50fb', '#7340e2'], drift);
     ctx.fillStyle = spectrum(['#8771ff', '#39b6ff', '#1de4d5', '#96f5a8', '#ffda72', '#ff8571', '#e87deb'], drift);
     ctx.globalCompositeOperation = 'lighter';
-    const part = time % secondsPerScene;
-    const index = Math.floor(time / secondsPerScene) % scenes.length;
-    const blend = smooth((part - 2.2) / .8);
+    let index = 0, part = time;
+    while (part >= durations[index]) {
+      part -= durations[index];
+      index++;
+    }
+    const blend = smooth((part - durations[index] + transition) / transition);
     const next = (index + 1) % scenes.length;
     if (index !== current) {
       scenes.forEach((label, i) => { label.hidden = i !== index; });
@@ -156,7 +163,7 @@
     const ct = Math.cos(tilt), st = Math.sin(tilt);
     const fieldHeight = scale * (.067 + .017 * Math.sin(time * 1.65));
     const sweep = time * 2.35;
-    const phase = tau * 4 * time / (secondsPerScene * scenes.length) + scroll * .001;
+    const phase = tau * 4 * time / cycleLength + scroll * .001;
     // Both sources oscillate in phase. During 02b the second wave reaches
     // each sample after a delay proportional to its distance from source B.
     const cycles = time * frequency;
@@ -235,7 +242,7 @@
     const dt = Math.min((now - last) / 1000, .07);
     last = now;
     if (start === undefined) start = now;
-    time = ((now - start) / 1000) % (secondsPerScene * scenes.length);
+    time = ((now - start) / 1000) % cycleLength;
     dx += (pointerX - dx) * dt * 3;
     dy += (pointerY - dy) * dt * 3;
     draw();
